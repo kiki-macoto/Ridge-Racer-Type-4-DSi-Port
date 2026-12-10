@@ -8,6 +8,7 @@ PlayStation 版『R4 -RIDGE RACER TYPE 4-』（日本版）を、ニンテンド
 > 実行ファイル・テクスチャ・音声・ムービー、それらを変換したもの（`ds/source/gen/`、`ds/nitrofs/`、
 > ROM）は、**自分で所有するディスク**から各自の手元で作ります。生成物を配布しないでください。
 > 本プロジェクトはバンダイナムコエンターテインメントとは関係ありません。
+> コード内の英語注釈、および一部関数にAIを使用しています。
 
 ## 必要なもの
 
@@ -35,14 +36,6 @@ PlayStation 版『R4 -RIDGE RACER TYPE 4-』（日本版）を、ニンテンド
 ```
 
 できた `ds/rr4ds_dsi.nds` を SD カードにコピーして、DSi モードで起動します。
-
-### 起動ロゴ（任意）
-
-```powershell
-./tools/logo.ps1 -Image path\to\logo.png
-```
-
-`ds/data/logo.bin` が作り直されます。そのあとでもう一度ビルドします。
 
 ## 操作
 
