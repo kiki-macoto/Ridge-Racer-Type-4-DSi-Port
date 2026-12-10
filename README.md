@@ -1,4 +1,4 @@
-# RR4 DS
+# -R4- Ridge Racer Type 4 DSi Port
 
 PlayStation 版『R4 -RIDGE RACER TYPE 4-』（日本版）を、ニンテンドー DSi（DSi モード）で動かすための
 非公式の**静的リコンパイル**プロジェクトです。ゲームの MIPS コードを C に変換し、PS1 のハードウェア
