@@ -1,0 +1,13 @@
+# Recompiled functions whose inclusive time (callees, GTE and GPU work included) is measured:
+# rr_timed[n] in bus clocks, n = line order (max 4); shown as % on the status (rt/runtime.c):
+# row 4 "m" = 0, "w" = 1; row 3 "a" = 2, "b" = 3.
+# (2026-11-25, race at 20-30 s: 80070600 mirror 17-21 %, 8006EBB4 draw chain 46 %, 80037584 7 %,
+#  8002E808 2-3 %; 0 %: 8002169C, 800219D0, 80021F4C, 80020E54, 8003D058, 8004FCF0, 80034E94, 8003C5AC)
+# (third-person view, 10-35 s: 8006EBB4 51 %, 80037584 4 %, 8002E808 17-18 %, of which 8002D8E4
+#  15 %, 8002DEB4 3 %, 80015F60 0 %)
+# (8005EF9C = model polygons by type (8005F0CC): 14 % third-person before type 6 / 7's lighting went
+#  native, 8 % after)
+80014A90  0: called by 8002D8E4
+8005EF9C  1: called by 8002D8E4
+8006ED08  2: called by 8002D8E4
+8002D8E4  3: called by 8002E808 (15 % third-person; 8006DF68 / DFD4 / DEFC, 80070090, 80039A64, 800138FC, 800906B0 0 %)

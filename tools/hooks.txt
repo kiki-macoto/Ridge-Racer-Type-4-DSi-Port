@@ -1,0 +1,119 @@
+# Functions replaced by runtime code (ds/source/rt). Format: [NNN:]<address> <C function>
+# (NNN: overlay NNN of R4.BIN; without it, the EXE). The recompiler emits
+# `void F_<address>(R3K *c) { <C function>(c); }` instead of the MIPS code.
+
+# Movie player (overlay 668), state at 0x800AC4EC: 0 setup 801149C0, 1 play 80114AD0,
+# 2 end 80114C88 (stops the stream, pauses the CD, moves the game to its next mode).
+# "play" plays the whole movie on the DS side (MOVIE.BIN, rt/mdec.arm.c), then goes to "end" (rt/movie.c).
+668:80114AD0 hle_MovieSkip
+# Decode one frame (called by setup for the first frame, and by play): up to 2000 x 2000
+# tries of StGetNext before it gives up with -1. Setup retries forever on -1, so the hook
+# returns 0 at once (nothing decoded) and setup goes on to "play", which is skipped.
+668:80114F6C hle_MovieNoFrame
+# libetc: VSync's wait (v_wait(count, timeout)): a RAM-only spin on Vcount, so no interrupt
+# could be delivered inside it. Replaced by a wait on the DS VBlank (rt/irq.c).
+8008B068 hle_VSyncWait
+# libcd (PsyQ 1997), identified in docs/NOTES.md "CD layer".
+8008BBE0 hle_CdInit
+8008BD30 hle_CdStatus
+8008BD40 hle_CdMode
+8008BD50 hle_CdLastCom
+8008BD6C hle_CdReset
+8008BDD8 hle_CdFlush
+8008BDF8 hle_CdSetDebug
+8008BE74 hle_CdSync
+8008BE94 hle_CdReady
+8008BEB4 hle_CdSyncCallback
+8008BEC8 hle_CdReadyCallback
+8008BEDC hle_CdControl
+8008C018 hle_CdControlF
+8008C14C hle_CdControlB
+8008C298 hle_CdMix
+8008C2B8 hle_CdGetSector
+8008C2F8 hle_CdDataCallback
+8008DC20 hle_CdSearchFile
+8008EC90 hle_CdRead
+8008EE2C hle_CdReadSync
+
+# 3D model routine: native C (rt/model.c). `keep` also emits F_80014464_orig for MODEL_CHECK=1.
+80014464 hle_Model
+# road / track strip: native C (rt/model.c)
+8006D9D8 hle_Road
+# segment helper of the draw interpreter (jal'd from 8006D004): native C (rt/model.c)
+8006CCF0 hle_Segment
+# track pieces, threaded draw-interpreter handler: native C (rt/model.c)
+8006C74C hle_Track
+# track pieces, second handler (same flow, other table / packets): native C (rt/model.c)
+8006BAFC hle_Track2
+# model routine without environment map: native C (rt/model.c)
+80014060 hle_Model2
+# flat track pieces handler: native C (rt/model.c)
+8006A4D0 hle_Track3
+# gouraud triangles with depth cue (called from 80017CB8): native C (rt/model.c)
+80017308 hle_Tri
+# flat track pieces with E2 packets: native C (rt/model.c)
+8006AF94 hle_Track4
+# depth-cued track pieces (DPCS): native C (rt/model.c)
+800652EC hle_Track5 keep
+# depth-cued gouraud track pieces (DPCS + DPCT): native C (rt/model.c)
+80063A0C hle_Track6 keep
+# depth-cued track pieces between E2 packets: native C (rt/model.c)
+80065DA4 hle_Track7 keep
+# depth-cued gouraud track pieces between E2 packets: native C (rt/model.c)
+80064610 hle_Track8 keep
+# quad subdivision of 80063A0C: native C (rt/model.c, from 8006D004's)
+800641A4 hle_Sub641 keep
+# one subdivision row of 800641A4 (INTPL / DPCS / RTPT): native C (rt/model.c)
+80063E90 hle_Row641 keep
+# flat subdivision row of 8006652C (track7; INTPL / DPCS / RTPT): native C (rt/model.c)
+80066258 hle_Row667 keep
+# quad subdivision of 80065DA4 (flat cells): native C (rt/model.c)
+8006652C hle_Sub667 keep
+# quad subdivision of 80064610 (= 800641A4's code, no RGB stores) and its row (= 80063E90): native C
+80064E8C hle_Sub648 keep
+80064B78 hle_Row648 keep
+# quad subdivision of 800652EC (track5): the recompiled original with SUBCUT's fewer levels (rt/model.c)
+800659D0 hle_Sub659 keep
+# model polygons of one type (type 7: lit quads, emitter 8005F50C): native C (rt/model3.c)
+8005F0CC hle_ModelType keep
+# quad subdivision (jal'd by 8006C74C): native C (rt/model.c)
+8006D004 hle_Sub
+# libgte MulMatrix / MulMatrix2: native C (rt/gtelib.c)
+80090A40 hle_MulMatrix keep
+80090B50 hle_MulMatrix2 keep
+# libpad's SIO timeout check (root counter 2): always 'elapsed' (rt/pad.c). Its waits between pad
+# bytes were real time (~0.6 ms a VBlank); the ACK / data checks come first, so only the delays go.
+8009A5B0 hle_PadTimeout keep
+# libpad's timeout start: put a full timeout back when the byte sent last got no /ACK (rt/pad.c)
+8009A590 hle_PadSetTimeout keep
+# rear-view mirror: off unless built with -DRR_MIRROR (rt/mirror.c)
+80070600 hle_Mirror keep
+# track segment setup: native C (rt/trackseg.c)
+80027EFC hle_TrackSeg keep
+# track3's subdivision 8006ABD0 and its row 8006A8FC: copies of 8006652C / 80066258 (rt/model.c sub667_body)
+8006A8FC hle_Row6A8 keep
+8006ABD0 hle_Sub6AB keep
+# textured gouraud triangles 80017A88 (80017308's POLY_GT3 version): rt/model.c tri_body(c, 1)
+80017A88 hle_Tri2 keep
+# libgte rsin / rcos and the rotation-matrix builders X / Y / Z: native C (rt/gtelib.c)
+800901C0 hle_Rsin keep
+80090290 hle_Rcos keep
+8006DFD4 hle_RotX keep
+8006DF68 hle_RotY keep
+8006DEFC hle_RotZ keep
+# textured quads with their own translation (draw-interpreter handler): native C (rt/model.c obj669_run)
+80066900 hle_Obj669 keep
+# model vertex projection (RTPT, SXY / SZ to the work area): native C (rt/model.c proj5fb_run)
+8005FBF0 hle_Proj5FB keep
+
+# libapi firstfile(name, direntry) 80096EB0: looks the device ("bu") up in the kernel's device
+# table (RAM 150h / 154h) before calling B0:42; there is no kernel here, so it always found
+# nothing ("no R4 data" on Load). The hook goes to the memory card's firstfile (rt/memcard.c).
+80096EB0 hle_firstfile
+# Race setup by type (a0 0..6): car count at 800AC384, car pointer table at 800FFA00, then the
+# order list (80032394). Type 5 is the title's demo race (7 computer cars): rt/demo.c can make it
+# one car (DEMO_SOLO). Types: 0 time attack (1), 1 Grand Prix (8), 2 / 6 (2), 4 (4).
+8003798C hle_RaceSetup keep
+# Draws one car (a0 = the car, 0x320 bytes); 8002E858 calls it for table[0] and then table[1..n-1].
+# rt/demo.c: in the title's demo race only the camera's subject (the nearest car) is drawn (DEMO_HIDE).
+8002DEB4 hle_CarDraw keep

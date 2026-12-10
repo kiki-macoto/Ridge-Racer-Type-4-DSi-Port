@@ -1,0 +1,7 @@
+# Extra function starts for the recompiler (one hex address per line, comment after).
+# "ADDRESS" is in the EXE; "NNN:ADDRESS" only in overlay NNN of R4.BIN (they share 801146F0+).
+668:8011487C  called by the EXE (ra 8001EC38) through rr_call
+8008B2FC  libetc startIntr: return point of its setjmp; the IRQ path resumes here (rt/irq.c)
+80021F4C  called from overlay 659 (ra 80114D50) through rr_call
+8005FE50  callback of 8005FE44 (t2, jalr at 80060984 in the shared body 80060760)
+8005FEC4  callback of 80060758 (same); the depth-cued variant, first hit in a tunnel (FATAL, 2026-11-25)

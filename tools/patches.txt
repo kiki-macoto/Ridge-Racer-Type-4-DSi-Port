@@ -1,0 +1,9 @@
+# Instruction patches applied to the EXE before recompiling (speed / quality trade-offs).
+# Format: <address> <old word> <new word>  [comment]   (the old word is checked)
+#
+# Draw distance of the 3D model routine 80014464: polygons whose AVSZ4 OTZ (>> [0x1F800060])
+# is >= 448 are skipped before their lighting and packet building. 448 = original.
+# 8001463C 284201C0 = slti v0, v0, 448
+# Tried 448 -> 256: no change at all in the benchmark (same GTE counts): no polygon of the
+# demo race falls in 256-448 there. Not applied.
+# 8001463C 284201C0 28420100  draw distance 448 -> 256

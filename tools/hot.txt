@@ -1,0 +1,178 @@
+# Recompiled functions placed in ITCM (fast on-chip code memory, 32 KB shared with the
+# runtime's hot paths). Chosen from the sampling profile of the benchmark (docs/NOTES.md,
+# `hot/` line). Format: <address> [arm] [comment]. Sizes are the Thumb code size;
+# "arm" compiles that one as ARM code (more registers, ~1.6x the size).
+# "native" (with arm): PS1 registers as C locals + inline memory access. Tried on the two
+# below: no gain (they are GTE-bound), so not used.
+# 80014464 hooked now (rt/model.c, native, ITCM); was: game 3D model code, 18 % of samples (2.7 KB)
+# 8006D9D8 hooked now (rt/model.c); was: 3D draw handler, 15 % (2.3 KB)
+# The ones below were tried as `arm` too: no gain (bench within noise, 8006D3C8 samples
+# 695 -> 762), so they stay Thumb.
+# 80014060 hooked now (rt/model.c); was: game 3D, 4.5 % (1.8 KB)
+# 8006CCF0 hooked now (rt/model.c); was: 3D draw handler, 4.8 % (1.2 KB)
+# 80017308 hooked now (rt/model.c); was: game 3D, 3.3 % (1.0 KB)
+8006D3C8  3D draw handler, 6.9 %
+8006C6A4  3D draw handler, 4 %
+8006AEEC  3D draw handler, 4 %
+
+# DSi NWRAM ("nw": rt/rr.h RR_NWGEN, NWRAM builds only): every recompiled EXE function sampled in the
+# attract-demo bench (melonDS, -DPROF_DUMP, 2026-12-02), not hooked, except 800747B8 (19 KB, 7 hits).
+# Format: <address> nw  hits / Thumb size
+8009484C  nw   684 / 100
+8008AEF0  nw   296 / 672
+80038338  nw arm native arm native  55 / 3568
+80015F60  nw arm native arm native  53 / 8352
+80027204  nw arm native arm native  50 / 4604
+80098524  nw arm native   46 / 1032
+80094080  nw   37 / 472
+8004C750  nw arm native arm native  34 / 576
+8006C2B0  nw arm native 34 / 2668
+80028DD8  nw arm native arm native  34 / 3476
+80015CF8  nw arm native arm native  32 / 1088
+80084410  nw arm native arm native  31 / 2132
+800138FC  nw arm native arm native  28 / 1676
+8006BF9C  nw arm native 28 / 1156
+80038C00  nw arm native arm native  25 / 6888
+80060500  nw arm native 23 / 864
+80015910  nw arm native arm native  22 / 1688
+800504A8  nw arm native arm native  21 / 2472
+800901FC  nw   20 / 148
+8002DEB4  nw arm native arm native  20 / 6486
+800948C4  nw   19 / 156
+80094960  nw   18 / 1396
+800481A8  nw arm native arm native  17 / 768
+80086E00  nw arm native arm native  17 / 2184
+80096200  nw   17 / 32
+80022BEC  nw arm native arm native  16 / 604
+80015774  nw arm native arm native  16 / 692
+8001EB04  nw arm native arm native  15 / 1652
+80046D54  nw arm native arm native  15 / 576
+80098314  nw arm native   15 / 976
+80092270  nw   15 / 456
+80024758  nw arm native arm native  14 / 2016
+80050A30  nw arm native arm native  14 / 348
+80026464  nw arm native arm native  13 / 1188
+8009879C  nw arm native   13 / 332
+8002CD68  nw arm native arm native  13 / 2540
+80097EF0  nw arm native   13 / 2016
+8009331C  nw   13 / 2088
+800908B0  nw   13 / 376
+80070A70  nw arm native arm native  12 / 3992
+800915E0  nw   12 / 772
+80098224  nw arm native   12 / 568
+80090C60  nw   10 / 172
+80048E24  nw arm native arm native  10 / 1316
+8006ED08  nw arm native arm native  10 / 500
+800961E0  nw   9 / 32
+8008B36C  nw   9 / 972
+80048A7C  nw arm native arm native  9 / 1636
+80048090  nw arm native arm native  9 / 424
+8006CEC4  nw arm native 9 / 144
+800961F0  nw   8 / 32
+80087770  nw arm native 8 / 92
+80026D1C  nw arm native arm native  8 / 824
+8009A590  nw arm native   8 / 88
+80046898  nw arm native 8 / 1320
+8004AA7C  nw arm native 7 / 4816
+80090E50  nw   7 / 100
+8008B27C  nw   7 / 80
+8007346C  nw arm native 7 / 6860
+800606A4  nw arm native 7 / 1180
+8006E234  nw arm native 7 / 540
+80071C98  nw arm native 7 / 1748
+80038A60  nw arm native 6 / 476
+8009A214  nw arm native   6 / 996
+80049E18  nw arm native 6 / 1148
+8004673C  nw arm native 6 / 696
+80047168  nw arm native 6 / 1728
+8006AA90  nw arm native 6 / 144
+80014A90  nw arm native 6 / 780
+80049168  nw arm native 5 / 1772
+800996B8  nw arm native   5 / 2272
+800906B0  nw   5 / 504
+80046CA0  nw arm native 5 / 388
+8004A020  nw arm native 5 / 1536
+80038AFC  nw arm native 5 / 576
+800875B0  nw arm native 5 / 524
+80046ECC  nw arm native 4 / 1108
+80082A50  nw arm native 4 / 240
+80052310  nw arm native 4 / 1624
+80099C38  nw arm native   4 / 584
+80097C3C  nw arm native   4 / 712
+8006E078  nw arm native 4 / 1400
+8004452C  nw arm native 4 / 4336
+80084C10  nw arm native 4 / 624
+8002E808  nw arm native 4 / 1388
+800617DC  nw arm native 4 / 2564
+80096C70  nw   4 / 32
+800914D0  nw   4 / 72
+800961D0  nw   3 / 32
+80047E00  nw arm native 3 / 1064
+80093C0C  nw   3 / 1256
+8005FB98  nw arm native 3 / 300
+800872C0  nw arm native 3 / 780
+80066D1C  nw arm native 3 / 412
+8009B8F4  nw   3 / 568
+8005DCC0  nw arm native 3 / 6252
+8005274C  nw arm native 3 / 644
+8002D2F0  nw arm native 3 / 424
+80091870  nw   3 / 768
+80070998  nw arm native 2 / 824
+80099460  nw arm native   2 / 288
+8004A528  nw arm native 2 / 1934
+8002CA58  nw arm native 2 / 1432
+8009B874  nw   2 / 92
+80093150  nw   2 / 520
+800938B0  nw   2 / 360
+80048788  nw arm native 2 / 1064
+8005538C  nw arm native 2 / 264
+8004BF90  nw arm native 2 / 808
+80090CB0  nw   2 / 200
+80051EC0  nw arm native 2 / 1972
+80026C40  nw arm native 2 / 284
+80082AF0  nw arm native 2 / 1364
+800883A4  nw arm native 2 / 248
+8006CFA8  nw arm native 2 / 336
+8005EF9C  nw arm native 2 / 348
+800903A0  nw   2 / 500
+80026734  nw arm native 2 / 1316
+80094FC0  nw   2 / 700
+80043ADC  nw arm native 2 / 284
+800904F4  nw   2 / 376
+80099BD0  nw arm native   2 / 264
+80060C20  nw arm native 2 / 2240
+80097BD4  nw arm native   2 / 220
+80099580  nw arm native   2 / 468
+8009882C  nw arm native   2 / 120
+80097DE0  nw arm native   (libpad, 2026-12-03)
+80098860  nw arm native   (libpad, 2026-12-03)
+8009887C  nw arm native   (libpad, 2026-12-03)
+80098900  nw arm native   (libpad, 2026-12-03)
+80098B70  nw arm native   (libpad, 2026-12-03)
+80098BA8  nw arm native   (libpad, 2026-12-03)
+80098C7C  nw arm native   (libpad, 2026-12-03)
+80098D24  nw arm native   (libpad, 2026-12-03)
+8009911C  nw arm native   (libpad, 2026-12-03)
+80099184  nw arm native   (libpad, 2026-12-03)
+800991A0  nw arm native   (libpad, 2026-12-03)
+80099268  nw arm native   (libpad, 2026-12-03)
+80099300  nw arm native   (libpad, 2026-12-03)
+80099354  nw arm native   (libpad, 2026-12-03)
+800993B4  nw arm native   (libpad, 2026-12-03)
+800993D4  nw arm native   (libpad, 2026-12-03)
+800993E8  nw arm native   (libpad, 2026-12-03)
+80099408  nw arm native   (libpad, 2026-12-03)
+80099428  nw arm native   (libpad, 2026-12-03)
+80099448  nw arm native   (libpad, 2026-12-03)
+800994A8  nw arm native   (libpad, 2026-12-03)
+8009962C  nw arm native   (libpad, 2026-12-03)
+80099A70  nw arm native   (libpad, 2026-12-03)
+80099D2C  nw arm native   (libpad, 2026-12-03)
+80099D3C  nw arm native   (libpad, 2026-12-03)
+80099DF8  nw arm native   (libpad, 2026-12-03)
+8009A074  nw arm native   (libpad, 2026-12-03)
+8009A0AC  nw arm native   (libpad, 2026-12-03)
+8009A0D0  nw arm native   (libpad, 2026-12-03)
+8009A104  nw arm native   (libpad, 2026-12-03)
+8009A478  nw arm native   (libpad, 2026-12-03)
+8009A558  nw arm native   (libpad, 2026-12-03)
